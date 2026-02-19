@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Properties - AD Investments</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #f0c929;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 6rem 2rem 4rem;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .intro-text {
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Properties Grid */
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .property-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .property-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .property-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #8b7355 0%, #6b5644 50%, #4a7c59 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: rgba(255, 255, 255, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .property-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.3) 0%, transparent 50%),
+                linear-gradient(to bottom, rgba(135, 206, 250, 0.3) 0%, transparent 60%);
+        }
+
+        .property-content {
+            padding: 2rem;
+        }
+
+        .property-type {
+            display: inline-block;
+            background: #2a5298;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .property-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #1e3c72;
+        }
+
+        .property-location {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .property-location::before {
+            content: "📍 ";
+        }
+
+        .property-details {
+            border-top: 1px solid #e0e0e0;
+            padding-top: 1rem;
+            margin-top: 1rem;
+        }
+
+        .property-detail-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .property-detail-item strong {
+            color: #1e3c72;
+        }
+
+        .property-description {
+            margin: 1rem 0;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        .property-status {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: #28a745;
+            color: white;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        .property-status.under-development {
+            background: #ffc107;
+            color: #333;
+        }
+
+        /* Stats Section */
+        .portfolio-stats {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            text-align: center;
+            border-radius: 10px;
+            padding: 3rem 2rem;
+            margin-top: 5rem;
+        }
+
+        .portfolio-stats h2 {
+            color: white;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: #f0c929;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .properties-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo"><img src="media/logo2.png" alt="AD Investments" style="height: 180px;"></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="properties.html" class="active">Properties</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>Our Property Portfolio</h1>
+        <p>Explore Our Current Investment Properties</p>
+    </div>
+
+    <!-- Properties Section -->
+    <section>
+        <div class="intro-text">
+            <p>AD Investments is building a portfolio of premium properties with strong fundamentals and growth potential. Our current property represents our commitment to quality investments that generate consistent returns.</p>
+        </div>
+
+        <div class="properties-grid" style="max-width: 600px; margin: 0 auto;">
+            <!-- Property 1 -->
+            <div class="property-card">
+                <div class="property-image">
+                    <img src="media/915arrowhead.webp" alt="915 W Arrowhead Road" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="property-content">
+                    <span class="property-type">Residential</span>
+                    <h3>915 W Arrowhead Road</h3>
+                    <p class="property-location">Duluth, MN 55811</p>
+                    <p class="property-description">Well-maintained single-family home in Duluth's desirable West End neighborhood. This property features quality construction, modern amenities, and strong rental demand from long-term tenants in this thriving lakeside community.</p>
+                    <div class="property-details">
+                        <div class="property-detail-item">
+                            <span>Address:</span>
+                            <strong>915 W Arrowhead Rd</strong>
+                        </div>
+                        <div class="property-detail-item">
+                            <span>Property Type:</span>
+                            <strong>Single Family</strong>
+                        </div>
+                        <div class="property-detail-item">
+                            <span>Occupancy Rate:</span>
+                            <strong>100%</strong>
+                        </div>
+                    </div>
+                    <span class="property-status">Fully Leased</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Portfolio Stats -->
+        <div class="portfolio-stats">
+            <h2>Portfolio Overview</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>1</h3>
+                    <p>Active Property</p>
+                </div>
+                <div class="stat-item">
+                    <h3>100%</h3>
+                    <p>Occupancy Rate</p>
+                </div>
+                <div class="stat-item">
+                    <h3>2026</h3>
+                    <p>Year Established</p>
+                </div>
+                <div class="stat-item">
+                    <h3>Growing</h3>
+                    <p>Portfolio Status</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 AD Investments. All rights reserved. | Professional Real Estate Investment Services</p>
+    </footer>
+</body>
+</html>
